@@ -338,7 +338,7 @@ def log_mood():
               font=("Arial", 15), bg="#FF6347", fg="white", bd=0, relief="solid").pack(pady=20)
 
 
-#visualization mood
+# viasualization mood
 
 def visualize_mood():
     if current_user_id is None:
