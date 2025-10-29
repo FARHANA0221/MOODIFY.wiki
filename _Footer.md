@@ -343,7 +343,7 @@ def log_mood():
     tk.Button(mood_window, text="Save Mood", command=save_mood,
               font=("Arial", 15), bg="#FF6347", fg="white", bd=0, relief="solid").pack(pady=20)
 
-
+# visualize mood
 def visualize_mood():
     if current_user_id is None:
         messagebox.showerror("Error", "Please log in to visualize mood trends.")
