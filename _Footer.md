@@ -1,29 +1,15 @@
 import tkinter as tk
 from tkinter import messagebox
+
 import sqlite3
 import random
 
+import matplotlib.pyplot as plt
 
 
-# Create the main Tkinter window
-root = tk.Tk()
-root.title("Moodify-Your Emotional Companion!")
-window_width = 900
-window_height = 700
-root.configure(bg="#D0E8F2")  # Background color (light blue)
+current_user_id = 1
 
-# Calculate position for centering
-screen_width = root.winfo_screenwidth()
-screen_height = root.winfo_screenheight()
-
-x_coordinate = int((screen_width / 2) - (window_width / 2))
-y_coordinate = int((screen_height / 2) - (window_height / 2))
-
-# Set the geometry of the window
-root.geometry(f"{window_width}x{window_height}+{x_coordinate}+{y_coordinate}")
-
-
-
+# Create a database and necessary tables
 def create_database():
     conn = sqlite3.connect('moodify.db')
     cursor = conn.cursor()
@@ -37,7 +23,7 @@ def create_database():
     ''')
 
     cursor.execute(''' 
-        CREATE TABLE IF NOT EXISTS mood_logs (
+        CREATE TABLE IF NOT EXISTS log_mood (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER,
             mood TEXT,
@@ -76,24 +62,32 @@ def create_database():
         ("Dr. John Doe", "Psychiatrist",  "Addiction, Stress"),
         ("Dr. Maria Smith", "Counselor",  "Child Therapy, Parenting");
     ''')
-    cursor.execute(''' 
-        CREATE TABLE IF NOT EXISTS todo_list (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER,
-            task_name TEXT NOT NULL,
-            task_description TEXT,
-            due_date TEXT,
-            completed BOOLEAN DEFAULT FALSE,
-            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY(user_id) REFERENCES users(id)
-        )
-    ''')
 
     conn.commit()
     conn.close()
 
 
 create_database()
+
+
+root = tk.Tk()
+root.title("Moodify-Your Emotional Companion!")
+window_width = 900
+window_height = 700
+root.configure(bg="#D0E8F2")  # Background color (light blue)
+
+# Calculate position for centering
+screen_width = root.winfo_screenwidth()
+screen_height = root.winfo_screenheight()
+
+x_coordinate = int((screen_width / 2) - (window_width / 2))
+y_coordinate = int((screen_height / 2) - (window_height / 2))
+
+# Set the geometry of the window
+root.geometry(f"{window_width}x{window_height}+{x_coordinate}+{y_coordinate}")
+
+
+
 
 
 # Doctor Suggestion Function
@@ -323,7 +317,7 @@ def log_mood():
         mood = mood_var.get()
         conn = sqlite3.connect('moodify.db')
         cursor = conn.cursor()
-        cursor.execute("INSERT INTO mood_logs (user_id, mood, notes) VALUES (?, ?, ?)",
+        cursor.execute("INSERT INTO log_mood (users_id, mood, notes) VALUES (?, ?, ?)",
                        (current_user_id, mood, notes_entry.get('1.0', tk.END)))
         conn.commit()
         conn.close()
@@ -343,7 +337,8 @@ def log_mood():
     tk.Button(mood_window, text="Save Mood", command=save_mood,
               font=("Arial", 15), bg="#FF6347", fg="white", bd=0, relief="solid").pack(pady=20)
 
-# visualize mood
+
+#visual mood
 def visualize_mood():
     if current_user_id is None:
         messagebox.showerror("Error", "Please log in to visualize mood trends.")
@@ -351,7 +346,7 @@ def visualize_mood():
     # ... rest of visualize_mood implementation (as in original code) ...
     conn = sqlite3.connect('moodify.db')
     cursor = conn.cursor()
-    cursor.execute("SELECT mood, COUNT(*) FROM mood_logs WHERE user_id = ? GROUP BY mood", (current_user_id,))
+    cursor.execute("SELECT mood, COUNT(*) FROM log_mood WHERE users_id = ? GROUP BY mood", (current_user_id,))
     mood_data = cursor.fetchall()
     conn.close()
 
@@ -369,3 +364,10 @@ def visualize_mood():
         messagebox.showinfo("No Data", "No mood data available to visualize.")
 
 
+
+tk.Label(root, text="ki obosta", font=("Arial",70),fg="yellow", bg="green").pack(pady=40)
+
+tk.Button(root, text="Log Mood",command=log_mood, font=("Arial",50), fg="purple", bg="pink").pack(pady=10)
+tk.Button(root, text="Visual Mood",command=visualize_mood, font=("Arial",50), fg="purple", bg="pink").pack(pady=10)
+
+root.mainloop()
