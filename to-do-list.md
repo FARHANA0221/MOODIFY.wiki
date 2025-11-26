@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  View, Text, TextInput, TouchableOpacity, FlatList, StyleSheet, Platform 
-} from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, FlatList, StyleSheet, Platform } from 'react-native';
 import DateTimePicker, { Event } from '@react-native-community/datetimepicker';
 import { useRouter } from 'expo-router';
 import { db } from './firebaseConfig'; 
@@ -14,23 +12,6 @@ type Task = {
   datetime: string;
 };
 
-
-
-import React, { useState, useEffect } from 'react';
-import { 
-  View, Text, TextInput, TouchableOpacity, FlatList, StyleSheet, Platform 
-} from 'react-native';
-import DateTimePicker, { Event } from '@react-native-community/datetimepicker';
-import { useRouter } from 'expo-router';
-import { db } from './firebaseConfig'; 
-import { collection, addDoc, deleteDoc, doc, onSnapshot } from 'firebase/firestore';
-
-type Task = {
-  id: string;
-  text: string;
-  completed: boolean;
-  datetime: string;
-};
 
 export default function ToDoListScreen() {
   const router = useRouter();
